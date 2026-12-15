@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-scap-v1",
+  "ontologyApiName": "networkAwaiAppScap",
+  "ontologySha256": "f3f259d5e4bf05fa4a0b50f940b9148ca2776b0c6559915597caccbaba444100",
+  "ontologyMetadataSha256": "4b1ccb5174183b875a9e619520eaa0d98b8cf4554e13c01235b50349e1206966",
+  "sdkTreeSha256": "2e90e0fea50fc964c6292f497ba0d772113af747cbb7d092e22e604949c4d088",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d9ca80f3ed7925cfb5957961de180cc4b0a313939a627808ba90ea05c0b47bf6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d6dbbcfb239275d386f51f835ca3901ac94e62ee558d4ca30edd6a7dd9446beb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2db35248e5bbfdf4087d52c7386882376912cff384382404363c6a031516542d"
+    },
+    {
+      "path": "sdk/ontology/actions/deprecateCveRecord.ts",
+      "sha256": "95622d64a58204623ca1d18b2327542a7e05fd8b4c822244d3a061458136ec87"
+    },
+    {
+      "path": "sdk/ontology/actions/executeScan.ts",
+      "sha256": "8629d2f9a7d412f033d693951820c297e779331bb7be1cb161dc36dd4f11da20"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionWorkerNode.ts",
+      "sha256": "130c9a1e7acfcd874eb2e1bfdcc04a1e1ccd31ea9860b1e321e47a075eaf21ee"
+    },
+    {
+      "path": "sdk/ontology/actions/publishOvalDefinition.ts",
+      "sha256": "c822a86cec1ba1c1df21c1a98a5a8d338e90a15353ee094cff4db87f1ee41a15"
+    },
+    {
+      "path": "sdk/ontology/actions/registerScapDataSource.ts",
+      "sha256": "a3d260588ea3f6594e9b7e3ed964499ce262435739915c4194309ea825c54d22"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyContentArtifact.ts",
+      "sha256": "68a6d497deb8bb464d82c9b92cb6be6de908fbe81835b898ca4175b290a453cc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "10d3ff0c5bd1bf7d2c6cd876d4260308c8496436e2c71876fedb20dc7f26391d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f3b74dcd7e1f26c8fe9094d33ca40926a3bcd2d9d4ec587ac83b9f6b05710fec"
+    },
+    {
+      "path": "sdk/ontology/objects/CveRecord.ts",
+      "sha256": "57741117fb02204d91679857dcaaa6e4bb2b0cd11f7bd2eb96a710e4c1b3ac93"
+    },
+    {
+      "path": "sdk/ontology/objects/OvalDefinition.ts",
+      "sha256": "25beea572abdf8e97abd3286a77f56e8b0006b2f2b96ed1af8c15f068eae6f01"
+    },
+    {
+      "path": "sdk/ontology/objects/ScapContent.ts",
+      "sha256": "4577315613b39638fd8c9c154d7ba2555bf1d09fa895e9720dee4be4d93ce664"
+    },
+    {
+      "path": "sdk/ontology/objects/ScapDataSource.ts",
+      "sha256": "26b8e470b9deeb175c4f1ce68531a99ec634f00bb55da65fe3f25a7f3c3937a6"
+    },
+    {
+      "path": "sdk/ontology/objects/ScapScanResult.ts",
+      "sha256": "147dc671808ca615f6d11081dd1af9f9f5b3349a9d01ffb6c6b0426c5d38d9fd"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkerNode.ts",
+      "sha256": "796ee786d3543d785d4a82e737233a78a5805f8e94ce87108ba872b496b3c82e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
