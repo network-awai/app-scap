@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyContentArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentFormat: {
-      displayName: 'ContentFormat';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    contentName: {
-      displayName: 'ContentName';
+    contentFormat: {
+      displayName: 'ContentFormat';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,26 +59,32 @@ export namespace verifyContentArtifact {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    schemaVersion: {
-      displayName: 'SchemaVersion';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    updatedAt: {
-      displayName: 'UpdatedAt';
+    publishedAt: {
+      displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    uploadedAt: {
-      displayName: 'UploadedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -86,12 +98,14 @@ export namespace verifyContentArtifact {
   };
 
   /**
-   * Runs integrity verification on an uploaded SCAP content artifact.
+   * Verify the integrity and format of a SCAP content artifact against its digest.
    */
   export interface Params {
-    readonly contentFormat: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly contentName: ActionParam.PrimitiveType<'string'>;
+    readonly contentDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly contentFormat: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,13 +117,15 @@ export namespace verifyContentArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly schemaVersion: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly uploadedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +133,7 @@ export namespace verifyContentArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs integrity verification on an uploaded SCAP content artifact.
+     * Verify the integrity and format of a SCAP content artifact against its digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyContentArtifact.Params,
@@ -132,29 +148,31 @@ export namespace verifyContentArtifact {
 }
 
 /**
- * Runs integrity verification on an uploaded SCAP content artifact.
+ * Verify the integrity and format of a SCAP content artifact against its digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentDigest
  * @param {ActionParam.PrimitiveType<"string">} contentFormat
- * @param {ActionParam.PrimitiveType<"string">} contentName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} schemaVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [uploadedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyContentArtifact extends ActionDefinition<verifyContentArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyContentArtifact';
-    description: 'Runs integrity verification on an uploaded SCAP content artifact.';
+    description: 'Verify the integrity and format of a SCAP content artifact against its digest.';
     displayName: 'Verify Content Artifact';
     modifiedEntities: {
       ScapContent: {

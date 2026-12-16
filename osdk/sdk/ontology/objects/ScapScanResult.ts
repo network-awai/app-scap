@@ -18,25 +18,32 @@ import type {
 
 export namespace ScapScanResult {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'findingCount'
+    | 'findingsCount'
     | 'governanceStatus'
-    | 'riskScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'scanStatus'
-    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceRecords: ScapDataSource.ObjectSet;
-    readonly workerNodes: $SingleLinkAccessor<WorkerNode>;
+    readonly scapDataSource: $SingleLinkAccessor<ScapDataSource>;
+    readonly workerNode: $SingleLinkAccessor<WorkerNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +77,9 @@ export namespace ScapScanResult {
     /**
      *   property status: active
      *
-     *   display name: 'FindingCount'
+     *   display name: 'FindingsCount'
      */
-    readonly findingCount: $PropType['integer'] | undefined;
+    readonly findingsCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +89,21 @@ export namespace ScapScanResult {
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ScanStatus'
      */
     readonly scanStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedAt'
-     */
-    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface ScapScanResult extends $ObjectTypeDefinition {
     strictProps: ScapScanResult.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ScapScanResult';
-    description: 'The outcome of a security scan execution against a target system or environment.';
+    description: 'The outcome of a SCAP compliance or vulnerability scan execution.';
     displayName: 'SCAP Scan Result';
     icon: {
       type: 'blueprint';
@@ -148,19 +155,25 @@ export interface ScapScanResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceRecords: $ObjectMetadata.Link<ScapDataSource, true>;
-      workerNodes: $ObjectMetadata.Link<WorkerNode, false>;
+      scapDataSource: $ObjectMetadata.Link<ScapDataSource, false>;
+      workerNode: $ObjectMetadata.Link<WorkerNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +207,9 @@ export interface ScapScanResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingCount'
+       *   display name: 'FindingsCount'
        */
-      findingCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      findingsCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +219,21 @@ export interface ScapScanResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'OntologyVerificationState'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ScanStatus'
        */
       scanStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedAt'
-       */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

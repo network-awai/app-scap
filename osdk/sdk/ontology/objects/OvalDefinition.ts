@@ -18,25 +18,32 @@ import type {
 
 export namespace OvalDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'definitionId'
-    | 'definitionType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'family'
     | 'governanceStatus'
-    | 'isDeprecated'
-    | 'publishedAt'
+    | 'ontologyVerificationState'
+    | 'ovalFamily'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contentArtifacts: $SingleLinkAccessor<ScapContent>;
-    readonly cveRecords: CveRecord.ObjectSet;
+    readonly cveRecord: $SingleLinkAccessor<CveRecord>;
+    readonly scapContent: $SingleLinkAccessor<ScapContent>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,12 +56,6 @@ export namespace OvalDefinition {
      *   display name: 'DefinitionId'
      */
     readonly definitionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DefinitionType'
-     */
-    readonly definitionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +77,33 @@ export namespace OvalDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'Family'
-     */
-    readonly family: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDeprecated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDeprecated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'OvalFamily'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly ovalFamily: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface OvalDefinition extends $ObjectTypeDefinition {
     strictProps: OvalDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OvalDefinition';
-    description: 'An OVAL (Open Vulnerability and Assessment Language) definition used to assess system state or detect vulnerabilities.';
+    description: 'An OVAL (Open Vulnerability and Assessment Language) definition used to detect system state.';
     displayName: 'OVAL Definition';
     icon: {
       type: 'blueprint';
@@ -148,19 +155,25 @@ export interface OvalDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contentArtifacts: $ObjectMetadata.Link<ScapContent, false>;
-      cveRecords: $ObjectMetadata.Link<CveRecord, true>;
+      cveRecord: $ObjectMetadata.Link<CveRecord, false>;
+      scapContent: $ObjectMetadata.Link<ScapContent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,12 +186,6 @@ export interface OvalDefinition extends $ObjectTypeDefinition {
        *   display name: 'DefinitionId'
        */
       definitionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DefinitionType'
-       */
-      definitionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +207,33 @@ export interface OvalDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Family'
-       */
-      family: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDeprecated'
+       *   display name: 'OntologyVerificationState'
        */
-      isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'OvalFamily'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ovalFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

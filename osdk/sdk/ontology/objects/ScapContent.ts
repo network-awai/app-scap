@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ScapDataSource } from './ScapDataSource.js';
 import type { OvalDefinition } from './OvalDefinition.js';
+import type { ScapDataSource } from './ScapDataSource.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +18,45 @@ import type {
 
 export namespace ScapContent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'contentFormat'
-    | 'contentName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'schemaVersion'
+    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'uploadedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly ovalDefinitions: OvalDefinition.ObjectSet;
-    readonly sourceRecords: ScapDataSource.ObjectSet;
+    readonly scapDataSource: $SingleLinkAccessor<ScapDataSource>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentFormat'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentFormat: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContentName'
+     *   display name: 'ContentDigest'
      */
-    readonly contentName: $PropType['string'] | undefined;
+    readonly contentDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentFormat'
+     */
+    readonly contentFormat: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,27 +90,33 @@ export namespace ScapContent {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsPublished'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemaVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly schemaVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UploadedAt'
-     */
-    readonly uploadedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface ScapContent extends $ObjectTypeDefinition {
     strictProps: ScapContent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ScapContent';
-    description: 'A versioned security content artifact such as a SCAP content bundle, XCCDF checklist, or OVAL stream.';
+    description: 'A versioned SCAP content artifact (XCCDF, OVAL, or CPE bundle) published to the registry.';
     displayName: 'SCAP Content Artifact';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface ScapContent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       ovalDefinitions: $ObjectMetadata.Link<OvalDefinition, true>;
-      sourceRecords: $ObjectMetadata.Link<ScapDataSource, true>;
+      scapDataSource: $ObjectMetadata.Link<ScapDataSource, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +178,21 @@ export interface ScapContent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentFormat'
+       *   display name: 'CanonicalTargetId'
        */
-      contentFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContentName'
+       *   display name: 'ContentDigest'
        */
-      contentName: $PropertyDef<'string', 'nullable', 'single'>;
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentFormat'
+       */
+      contentFormat: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,27 +226,33 @@ export interface ScapContent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsPublished'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemaVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UploadedAt'
-       */
-      uploadedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

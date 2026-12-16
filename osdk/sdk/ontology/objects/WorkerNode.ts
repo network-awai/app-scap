@@ -17,16 +17,18 @@ import type {
 
 export namespace WorkerNode {
   export type PropertyKeys =
-    | 'capacity'
+    | 'canonicalTargetId'
+    | 'capacityGb'
     | 'createdAt'
-    | 'currentLoad'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'hostname'
     | 'isHealthy'
-    | 'lastHeartbeatAt'
-    | 'nodeName'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,21 +40,21 @@ export namespace WorkerNode {
     /**
      *   property status: active
      *
-     *   display name: 'Capacity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacity: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityGb'
+     */
+    readonly capacityGb: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentLoad'
-     */
-    readonly currentLoad: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace WorkerNode {
     /**
      *   property status: active
      *
+     *   display name: 'Hostname'
+     */
+    readonly hostname: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsHealthy'
      */
     readonly isHealthy: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeatAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHeartbeatAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeName'
+     *   display name: 'ProvisionedAt'
      */
-    readonly nodeName: $PropType['string'] | undefined;
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface WorkerNode extends $ObjectTypeDefinition {
     strictProps: WorkerNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WorkerNode';
-    description: 'A compute worker responsible for executing scan activities and data collection tasks.';
+    description: 'A compute node provisioned to execute SCAP scans and content processing.';
     displayName: 'Worker Node';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface WorkerNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       scanResults: $ObjectMetadata.Link<ScapScanResult, true>;
@@ -161,21 +175,21 @@ export interface WorkerNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Capacity'
+       *   display name: 'CanonicalTargetId'
        */
-      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityGb'
+       */
+      capacityGb: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentLoad'
-       */
-      currentLoad: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface WorkerNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Hostname'
+       */
+      hostname: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsHealthy'
        */
       isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeatAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHeartbeatAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeName'
+       *   display name: 'ProvisionedAt'
        */
-      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

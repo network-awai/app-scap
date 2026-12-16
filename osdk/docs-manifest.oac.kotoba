@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for network-awai/app-scap
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.scapsecuritycontent.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-scap")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.docker.md")
+    (:md/role :doc)
+    (:md/bytes 2635)
+    (:md/sha256 "0c684262590c1f3c0fe8de328a321f6e9e63f7a9de1a58f16f5ddc0f7920c674"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10480)
+    (:md/sha256 "e3289c80693d757d4e8ac3fd25f169ac7fab25f23adc89df5dd7965dd3845f9b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 657)
+    (:md/sha256 "f732e2ce9caf9b209cc46dad0ece07dc211f73125d22c1f43b4e374a1e49ee5b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/scap-oval-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2594)
+    (:md/sha256 "a00322cd53be7be71fda0368055b5c540aaca994e47fad9590629cd27e6226e3"))
+
+)
