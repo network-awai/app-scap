@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeScan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -41,8 +47,8 @@ export namespace executeScan {
       nullable: false;
       type: 'string';
     };
-    findingCount: {
-      displayName: 'FindingCount';
+    findingsCount: {
+      displayName: 'FindingsCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -53,23 +59,23 @@ export namespace executeScan {
       nullable: false;
       type: 'string';
     };
-    riskScore: {
-      displayName: 'RiskScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     scanStatus: {
       displayName: 'ScanStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +92,12 @@ export namespace executeScan {
   };
 
   /**
-   * Initiates a new security scan against a target using registered data sources.
+   * Trigger a SCAP scan execution against a target using the specified execution mode.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +107,15 @@ export namespace executeScan {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingCount: ActionParam.PrimitiveType<'integer'>;
+    readonly findingsCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly riskScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly scanStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace executeScan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a new security scan against a target using registered data sources.
+     * Trigger a SCAP scan execution against a target using the specified execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeScan.Params,
@@ -132,30 +140,31 @@ export namespace executeScan {
 }
 
 /**
- * Initiates a new security scan against a target using registered data sources.
+ * Trigger a SCAP scan execution against a target using the specified execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} findingCount
+ * @param {ActionParam.PrimitiveType<"integer">} findingsCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} riskScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} scanStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeScan extends ActionDefinition<executeScan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeScan';
-    description: 'Initiates a new security scan against a target using registered data sources.';
-    displayName: 'Execute Security Scan';
+    description: 'Trigger a SCAP scan execution against a target using the specified execution mode.';
+    displayName: 'Execute Scan';
     modifiedEntities: {
       ScapScanResult: {
         created: true;

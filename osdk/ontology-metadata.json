@@ -2,7 +2,7 @@
   "actionTypes": {
     "deprecate-cve-record": {
       "apiName": "deprecate-cve-record",
-      "description": "Marks a CVE record as deprecated or superseded by a newer advisory.",
+      "description": "Mark a CVE record as deprecated and detach active OVAL references.",
       "displayName": "Deprecate CVE Record",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,24 +38,6 @@
           "required": true,
           "typeClasses": []
         },
-        "cvssScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CvssScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "description": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Description",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -91,507 +82,6 @@
               }
             }
           }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "publishedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PublishedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "severity": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Severity",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.deprecate-cve-record",
-      "status": "ACTIVE"
-    },
-    "execute-scan": {
-      "apiName": "execute-scan",
-      "description": "Initiates a new security scan against a target using registered data sources.",
-      "displayName": "Execute Security Scan",
-      "operations": [
-        {
-          "objectTypeApiName": "ScapScanResult",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "completedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CompletedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "findingCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FindingCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "riskScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RiskScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "scanStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ScanStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.execute-scan",
-      "status": "ACTIVE"
-    },
-    "provision-worker-node": {
-      "apiName": "provision-worker-node",
-      "description": "Registers a new compute worker for distributed scan execution.",
-      "displayName": "Provision Worker Node",
-      "operations": [
-        {
-          "objectTypeApiName": "WorkerNode",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "capacity": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Capacity",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentLoad": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CurrentLoad",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isHealthy": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsHealthy",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastHeartbeatAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHeartbeatAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "nodeName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeName",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.provision-worker-node",
-      "status": "ACTIVE"
-    },
-    "publish-oval-definition": {
-      "apiName": "publish-oval-definition",
-      "description": "Publishes a new or updated OVAL definition into the compliance repository.",
-      "displayName": "Publish OVAL Definition",
-      "operations": [
-        {
-          "objectTypeApiName": "OvalDefinition",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "definitionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DefinitionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "definitionType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DefinitionType",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "family": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Family",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -634,6 +124,15 @@
           },
           "description": "",
           "displayName": "IsDeprecated",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -644,6 +143,24 @@
           "description": "",
           "displayName": "PublishedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SeverityScore",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -665,20 +182,214 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.publish-oval-definition",
+      "rid": "ri.action.deprecate-cve-record",
       "status": "ACTIVE"
     },
-    "register-scap-data-source": {
-      "apiName": "register-scap-data-source",
-      "description": "Registers a new SCAP data source endpoint for security content ingestion.",
-      "displayName": "Register SCAP Data Source",
+    "execute-scan": {
+      "apiName": "execute-scan",
+      "description": "Trigger a SCAP scan execution against a target using the specified execution mode.",
+      "displayName": "Execute Scan",
       "operations": [
         {
-          "objectTypeApiName": "ScapDataSource",
+          "objectTypeApiName": "ScapScanResult",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "findingsCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FindingsCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scanStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScanStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.execute-scan",
+      "status": "ACTIVE"
+    },
+    "provision-worker-node": {
+      "apiName": "provision-worker-node",
+      "description": "Provision a new worker node for scan execution with specified capacity.",
+      "displayName": "Provision Worker Node",
+      "operations": [
+        {
+          "objectTypeApiName": "WorkerNode",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacityGb": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CapacityGb",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,14 +479,357 @@
             }
           }
         },
-        "isActive": {
+        "hostname": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Hostname",
+          "required": true,
+          "typeClasses": []
+        },
+        "isHealthy": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsHealthy",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
+        },
+        "provisionedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProvisionedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.provision-worker-node",
+      "status": "ACTIVE"
+    },
+    "publish-oval-definition": {
+      "apiName": "publish-oval-definition",
+      "description": "Publish an OVAL definition to the registry with validation digest binding.",
+      "displayName": "Publish OVAL Definition",
+      "operations": [
+        {
+          "objectTypeApiName": "OvalDefinition",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "definitionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DefinitionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "ovalFamily": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OvalFamily",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.publish-oval-definition",
+      "status": "ACTIVE"
+    },
+    "register-scap-data-source": {
+      "apiName": "register-scap-data-source",
+      "description": "Register a new SCAP data source with egress policy and sync configuration.",
+      "displayName": "Register SCAP Data Source",
+      "operations": [
+        {
+          "objectTypeApiName": "ScapDataSource",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "lastSyncedAt": {
           "dataType": {
@@ -783,25 +837,25 @@
           },
           "description": "",
           "displayName": "LastSyncedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "protocolVersion": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProtocolVersion",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceName",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceUrl": {
@@ -810,6 +864,15 @@
           },
           "description": "",
           "displayName": "SourceUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "syncIntervalSeconds": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SyncIntervalSeconds",
           "required": true,
           "typeClasses": []
         },
@@ -837,7 +900,7 @@
     },
     "verify-content-artifact": {
       "apiName": "verify-content-artifact",
-      "description": "Runs integrity verification on an uploaded SCAP content artifact.",
+      "description": "Verify the integrity and format of a SCAP content artifact against its digest.",
       "displayName": "Verify Content Artifact",
       "operations": [
         {
@@ -846,21 +909,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "contentFormat": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ContentFormat",
-          "required": true,
-          "typeClasses": []
-        },
-        "contentName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContentName",
           "required": true,
           "typeClasses": []
         },
@@ -953,22 +1025,40 @@
             }
           }
         },
-        "isVerified": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
-          "required": false,
+          "displayName": "IsPublished",
+          "required": true,
           "typeClasses": []
         },
-        "schemaVersion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SchemaVersion",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -977,15 +1067,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "uploadedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UploadedAt",
           "required": false,
           "typeClasses": []
         },
@@ -1005,117 +1086,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-scap under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CveRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1125,11 +1198,28 @@
       "linkTypes": [
         {
           "apiName": "ovalDefinitions",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "ovalDefinitions",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OvalDefinition.oval-definition-for-cve.CveRecord",
+          "linkTypeRid": "ri.CveRecord.cve-record-has-oval-definition.OvalDefinition",
           "objectTypeApiName": "OvalDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.scap-security-content-to-repository-anchor.CveRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.scap-security-content-to-canonical-parent.CveRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1137,7 +1227,7 @@
         "aliases": [],
         "apiName": "CveRecord",
         "datasources": [],
-        "description": "A Common Vulnerabilities and Exposures entry representing a publicly known security vulnerability.",
+        "description": "A Common Vulnerabilities and Exposures entry tracked within the SCAP pipeline.",
         "displayName": "CVE Record",
         "icon": {
           "color": "#2D72D2",
@@ -1147,6 +1237,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CveRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1165,30 +1267,6 @@
             },
             "displayName": "CveId",
             "rid": "ri.CveRecord.cveId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cvssScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CvssScore",
-            "rid": "ri.CveRecord.cvssScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "description": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Description",
-            "rid": "ri.CveRecord.description",
             "status": {
               "type": "active"
             },
@@ -1243,6 +1321,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isDeprecated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDeprecated",
+            "rid": "ri.CveRecord.isDeprecated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CveRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "publishedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1255,12 +1357,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severity": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Severity",
-            "rid": "ri.CveRecord.severity",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CveRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SeverityScore",
+            "rid": "ri.CveRecord.severityScore",
             "status": {
               "type": "active"
             },
@@ -1301,7 +1415,7 @@
     "OvalDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,19 +1424,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "cveRecords",
-          "cardinality": "MANY",
-          "displayName": "cveRecords",
-          "linkTypeRid": "ri.OvalDefinition.oval-definition-for-cve.CveRecord",
+          "apiName": "cveRecord",
+          "cardinality": "ONE",
+          "displayName": "cveRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CveRecord.cve-record-has-oval-definition.OvalDefinition",
           "objectTypeApiName": "CveRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "contentArtifacts",
+          "apiName": "scapContent",
           "cardinality": "ONE",
-          "displayName": "contentArtifacts",
+          "displayName": "scapContent",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ScapContent.content-contains-oval.OvalDefinition",
+          "linkTypeRid": "ri.ScapContent.scap-content-references-oval-definition.OvalDefinition",
           "objectTypeApiName": "ScapContent",
           "status": "ACTIVE"
         }
@@ -1331,7 +1446,7 @@
         "aliases": [],
         "apiName": "OvalDefinition",
         "datasources": [],
-        "description": "An OVAL (Open Vulnerability and Assessment Language) definition used to assess system state or detect vulnerabilities.",
+        "description": "An OVAL (Open Vulnerability and Assessment Language) definition used to detect system state.",
         "displayName": "OVAL Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1341,6 +1456,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OvalDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1359,18 +1486,6 @@
             },
             "displayName": "DefinitionId",
             "rid": "ri.OvalDefinition.definitionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "definitionType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DefinitionType",
-            "rid": "ri.OvalDefinition.definitionType",
             "status": {
               "type": "active"
             },
@@ -1413,18 +1528,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "family": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Family",
-            "rid": "ri.OvalDefinition.family",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1437,24 +1540,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeprecated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDeprecated",
-            "rid": "ri.OvalDefinition.isDeprecated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OvalDefinition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "ovalFamily": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.OvalDefinition.publishedAt",
+            "displayName": "OvalFamily",
+            "rid": "ri.OvalDefinition.ovalFamily",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OvalDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.OvalDefinition.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1495,7 +1622,7 @@
     "ScapContent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1504,19 +1631,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceRecords",
-          "cardinality": "MANY",
-          "displayName": "sourceRecords",
-          "linkTypeRid": "ri.ScapContent.content-artifact-from-source.ScapDataSource",
-          "objectTypeApiName": "ScapDataSource",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "ovalDefinitions",
           "cardinality": "MANY",
           "displayName": "ovalDefinitions",
-          "linkTypeRid": "ri.ScapContent.content-contains-oval.OvalDefinition",
+          "linkTypeRid": "ri.ScapContent.scap-content-references-oval-definition.OvalDefinition",
           "objectTypeApiName": "OvalDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "scapDataSource",
+          "cardinality": "ONE",
+          "displayName": "scapDataSource",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ScapDataSource.scap-data-source-feeds-scap-content.ScapContent",
+          "objectTypeApiName": "ScapDataSource",
           "status": "ACTIVE"
         }
       ],
@@ -1524,7 +1652,7 @@
         "aliases": [],
         "apiName": "ScapContent",
         "datasources": [],
-        "description": "A versioned security content artifact such as a SCAP content bundle, XCCDF checklist, or OVAL stream.",
+        "description": "A versioned SCAP content artifact (XCCDF, OVAL, or CPE bundle) published to the registry.",
         "displayName": "SCAP Content Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1534,24 +1662,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentFormat": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentFormat",
-            "rid": "ri.ScapContent.contentFormat",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ScapContent.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contentName": {
+          "contentDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentName",
-            "rid": "ri.ScapContent.contentName",
+            "displayName": "ContentDigest",
+            "rid": "ri.ScapContent.contentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentFormat",
+            "rid": "ri.ScapContent.contentFormat",
             "status": {
               "type": "active"
             },
@@ -1618,24 +1758,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.ScapContent.isVerified",
+            "displayName": "IsPublished",
+            "rid": "ri.ScapContent.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemaVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SchemaVersion",
-            "rid": "ri.ScapContent.schemaVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ScapContent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.ScapContent.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ScapContent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1648,18 +1812,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.ScapContent.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "uploadedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UploadedAt",
-            "rid": "ri.ScapContent.uploadedAt",
             "status": {
               "type": "active"
             },
@@ -1688,7 +1840,7 @@
     "ScapDataSource": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1698,19 +1850,17 @@
       "linkTypes": [
         {
           "apiName": "scanResults",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "scanResults",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ScapScanResult.scan-result-from-data-source.ScapDataSource",
+          "linkTypeRid": "ri.ScapDataSource.scap-data-source-produces-scan-result.ScapScanResult",
           "objectTypeApiName": "ScapScanResult",
           "status": "ACTIVE"
         },
         {
-          "apiName": "contentArtifacts",
-          "cardinality": "ONE",
-          "displayName": "contentArtifacts",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ScapContent.content-artifact-from-source.ScapDataSource",
+          "apiName": "scapContents",
+          "cardinality": "MANY",
+          "displayName": "scapContents",
+          "linkTypeRid": "ri.ScapDataSource.scap-data-source-feeds-scap-content.ScapContent",
           "objectTypeApiName": "ScapContent",
           "status": "ACTIVE"
         }
@@ -1719,7 +1869,7 @@
         "aliases": [],
         "apiName": "ScapDataSource",
         "datasources": [],
-        "description": "A registered data source providing security content such as CVE feeds, OVAL definitions, or vendor advisories.",
+        "description": "A registered data source providing SCAP content feeds or vulnerability databases.",
         "displayName": "SCAP Data Source",
         "icon": {
           "color": "#2D72D2",
@@ -1729,6 +1879,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ScapDataSource.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1789,18 +1951,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.ScapDataSource.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1813,24 +1963,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "protocolVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProtocolVersion",
-            "rid": "ri.ScapDataSource.protocolVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ScapDataSource.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceName",
-            "rid": "ri.ScapDataSource.sourceName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ScapDataSource.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1843,6 +1993,18 @@
             },
             "displayName": "SourceUrl",
             "rid": "ri.ScapDataSource.sourceUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncIntervalSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SyncIntervalSeconds",
+            "rid": "ri.ScapDataSource.syncIntervalSeconds",
             "status": {
               "type": "active"
             },
@@ -1883,7 +2045,7 @@
     "ScapScanResult": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1892,19 +2054,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceRecords",
-          "cardinality": "MANY",
-          "displayName": "sourceRecords",
-          "linkTypeRid": "ri.ScapScanResult.scan-result-from-data-source.ScapDataSource",
+          "apiName": "scapDataSource",
+          "cardinality": "ONE",
+          "displayName": "scapDataSource",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ScapDataSource.scap-data-source-produces-scan-result.ScapScanResult",
           "objectTypeApiName": "ScapDataSource",
           "status": "ACTIVE"
         },
         {
-          "apiName": "workerNodes",
+          "apiName": "workerNode",
           "cardinality": "ONE",
-          "displayName": "workerNodes",
+          "displayName": "workerNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WorkerNode.worker-executed-scan.ScapScanResult",
+          "linkTypeRid": "ri.WorkerNode.worker-node-executes-scan-result.ScapScanResult",
           "objectTypeApiName": "WorkerNode",
           "status": "ACTIVE"
         }
@@ -1913,7 +2076,7 @@
         "aliases": [],
         "apiName": "ScapScanResult",
         "datasources": [],
-        "description": "The outcome of a security scan execution against a target system or environment.",
+        "description": "The outcome of a SCAP compliance or vulnerability scan execution.",
         "displayName": "SCAP Scan Result",
         "icon": {
           "color": "#2D72D2",
@@ -1923,6 +2086,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ScapScanResult.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1983,12 +2158,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingCount": {
+          "findingsCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "FindingCount",
-            "rid": "ri.ScapScanResult.findingCount",
+            "displayName": "FindingsCount",
+            "rid": "ri.ScapScanResult.findingsCount",
             "status": {
               "type": "active"
             },
@@ -2007,12 +2182,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RiskScore",
-            "rid": "ri.ScapScanResult.riskScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ScapScanResult.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ScapScanResult.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2025,18 +2212,6 @@
             },
             "displayName": "ScanStatus",
             "rid": "ri.ScapScanResult.scanStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "StartedAt",
-            "rid": "ri.ScapScanResult.startedAt",
             "status": {
               "type": "active"
             },
@@ -2077,7 +2252,7 @@
     "WorkerNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2089,7 +2264,7 @@
           "apiName": "scanResults",
           "cardinality": "MANY",
           "displayName": "scanResults",
-          "linkTypeRid": "ri.WorkerNode.worker-executed-scan.ScapScanResult",
+          "linkTypeRid": "ri.WorkerNode.worker-node-executes-scan-result.ScapScanResult",
           "objectTypeApiName": "ScapScanResult",
           "status": "ACTIVE"
         }
@@ -2098,7 +2273,7 @@
         "aliases": [],
         "apiName": "WorkerNode",
         "datasources": [],
-        "description": "A compute worker responsible for executing scan activities and data collection tasks.",
+        "description": "A compute node provisioned to execute SCAP scans and content processing.",
         "displayName": "Worker Node",
         "icon": {
           "color": "#2D72D2",
@@ -2108,12 +2283,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacity": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WorkerNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityGb": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "Capacity",
-            "rid": "ri.WorkerNode.capacity",
+            "displayName": "CapacityGb",
+            "rid": "ri.WorkerNode.capacityGb",
             "status": {
               "type": "active"
             },
@@ -2126,18 +2313,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.WorkerNode.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "currentLoad": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CurrentLoad",
-            "rid": "ri.WorkerNode.currentLoad",
             "status": {
               "type": "active"
             },
@@ -2192,6 +2367,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "hostname": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Hostname",
+            "rid": "ri.WorkerNode.hostname",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isHealthy": {
             "dataType": {
               "type": "boolean"
@@ -2204,24 +2391,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHeartbeatAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastHeartbeatAt",
-            "rid": "ri.WorkerNode.lastHeartbeatAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WorkerNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeName": {
+          "provisionedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProvisionedAt",
+            "rid": "ri.WorkerNode.provisionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeName",
-            "rid": "ri.WorkerNode.nodeName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WorkerNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2457,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "scapSecurityContentGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "scapSecurityContentGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.scap-security-content-to-repository-anchor.CveRecord",
+          "objectTypeApiName": "CveRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "scapSecurityContentDomainItems",
+          "cardinality": "MANY",
+          "displayName": "scapSecurityContentDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.scap-security-content-to-canonical-parent.CveRecord",
+          "objectTypeApiName": "CveRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppScap",
-    "description": "A domain ontology for Security Content Automation Protocol (SCAP) compliance management, covering vulnerability data sources, scan execution, OVAL definitions, and security content artifacts.",
-    "displayName": "SCAP Security Compliance Ontology",
+    "description": "Governed ontology for SCAP security content management covering CVE records, OVAL definitions, data sources, scan results, worker nodes, and content artifacts.",
+    "displayName": "SCAP Security Content Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-scap-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

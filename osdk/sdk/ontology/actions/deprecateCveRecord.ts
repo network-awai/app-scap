@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deprecateCveRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -21,18 +27,6 @@ export namespace deprecateCveRecord {
       displayName: 'CveId';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    cvssScore: {
-      displayName: 'CvssScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    description: {
-      displayName: 'Description';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -59,17 +53,35 @@ export namespace deprecateCveRecord {
       nullable: false;
       type: 'string';
     };
+    isDeprecated: {
+      displayName: 'IsDeprecated';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    severity: {
-      displayName: 'Severity';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severityScore: {
+      displayName: 'SeverityScore';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +98,14 @@ export namespace deprecateCveRecord {
   };
 
   /**
-   * Marks a CVE record as deprecated or superseded by a newer advisory.
+   * Mark a CVE record as deprecated and detach active OVAL references.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cveId: ActionParam.PrimitiveType<'string'>;
-
-    readonly cvssScore: ActionParam.PrimitiveType<'double'>;
-
-    readonly description?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +115,15 @@ export namespace deprecateCveRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isDeprecated: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly severity: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityScore: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace deprecateCveRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a CVE record as deprecated or superseded by a newer advisory.
+     * Mark a CVE record as deprecated and detach active OVAL references.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deprecateCveRecord.Params,
@@ -132,29 +148,31 @@ export namespace deprecateCveRecord {
 }
 
 /**
- * Marks a CVE record as deprecated or superseded by a newer advisory.
+ * Mark a CVE record as deprecated and detach active OVAL references.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} cveId
- * @param {ActionParam.PrimitiveType<"double">} cvssScore
- * @param {ActionParam.PrimitiveType<"string">} [description]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isDeprecated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"string">} severity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} severityScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deprecateCveRecord extends ActionDefinition<deprecateCveRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deprecateCveRecord';
-    description: 'Marks a CVE record as deprecated or superseded by a newer advisory.';
+    description: 'Mark a CVE record as deprecated and detach active OVAL references.';
     displayName: 'Deprecate CVE Record';
     modifiedEntities: {
       CveRecord: {

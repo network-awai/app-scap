@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OvalDefinition } from './OvalDefinition.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +19,34 @@ import type {
 
 export namespace CveRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cveId'
-    | 'cvssScore'
-    | 'description'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isDeprecated'
+    | 'ontologyVerificationState'
     | 'publishedAt'
-    | 'severity'
+    | 'repositoryAnchorId'
+    | 'severityScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ovalDefinitions: $SingleLinkAccessor<OvalDefinition>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly ovalDefinitions: OvalDefinition.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,18 +59,6 @@ export namespace CveRecord {
      *   display name: 'CveId'
      */
     readonly cveId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CvssScore'
-     */
-    readonly cvssScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Description'
-     */
-    readonly description: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +86,33 @@ export namespace CveRecord {
     /**
      *   property status: active
      *
+     *   display name: 'IsDeprecated'
+     */
+    readonly isDeprecated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityScore'
+     */
+    readonly severityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +155,7 @@ export interface CveRecord extends $ObjectTypeDefinition {
     strictProps: CveRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CveRecord';
-    description: 'A Common Vulnerabilities and Exposures entry representing a publicly known security vulnerability.';
+    description: 'A Common Vulnerabilities and Exposures entry tracked within the SCAP pipeline.';
     displayName: 'CVE Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +164,26 @@ export interface CveRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ovalDefinitions: $ObjectMetadata.Link<OvalDefinition, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      ovalDefinitions: $ObjectMetadata.Link<OvalDefinition, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,18 +196,6 @@ export interface CveRecord extends $ObjectTypeDefinition {
        *   display name: 'CveId'
        */
       cveId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CvssScore'
-       */
-      cvssScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,33 @@ export interface CveRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsDeprecated'
+       */
+      isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'RepositoryAnchorId'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityScore'
+       */
+      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

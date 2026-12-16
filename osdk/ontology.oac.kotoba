@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.scapcomplianceontology.ontology
+(ontology network.awai.scapsecuritycontent.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-scap")
-  (:iri-base "https://itonami.cloud/ns/scap-compliance-ontology#")
+  (:iri-base "https://itonami.cloud/ns/scap-security-content#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :scap-compliance-ontology/ScapDataSource
+  (class :scap-security-content/CveRecord
     (:extends [:kotoba/Resource])
-    (:implements [:scap-compliance-ontology/DomainGovernedArtifact])
-    (:primary-key :scap-compliance-ontology/entityId)
-    (:required [:scap-compliance-ontology/entityId :scap-compliance-ontology/sourceName :scap-compliance-ontology/sourceUrl :scap-compliance-ontology/protocolVersion :scap-compliance-ontology/isActive :scap-compliance-ontology/lastSyncedAt])
-    (:invariant "A data source must have a valid sourceUrl and protocolVersion before activation; isActive cannot be true without a successful lastSyncedAt.")
-    (:meaning "governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :scap-security-content/entityId)
+    (:required [:scap-security-content/entityId :scap-security-content/cveId :scap-security-content/severityScore :scap-security-content/isDeprecated :scap-security-content/publishedAt])
+    (:invariant "Every DomainGovernedArtifact must have a non-null validationDigest and isPublished flag before entering the published state.")
+    (:meaning "Enforces that all domain artifacts carry a validation digest and governance metadata before publication."))
 
-  (class :scap-compliance-ontology/ScapScanResult
+  (class :scap-security-content/OvalDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:scap-compliance-ontology/DomainGovernedArtifact])
-    (:primary-key :scap-compliance-ontology/entityId)
-    (:required [:scap-compliance-ontology/entityId :scap-compliance-ontology/scanStatus :scap-compliance-ontology/riskScore :scap-compliance-ontology/findingCount :scap-compliance-ontology/startedAt :scap-compliance-ontology/completedAt])
-    (:invariant "A scan result must have both startedAt and completedAt set when scanStatus is 'completed'; riskScore must be between 0.0 and 10.0.")
-    (:meaning "integrity"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :scap-security-content/entityId)
+    (:required [:scap-security-content/entityId :scap-security-content/definitionId :scap-security-content/ovalFamily :scap-security-content/statusLabel])
+    (:invariant "A ScapDataSource or WorkerNode with egressPermitted=false must not have any outbound scan results linked without explicit override.")
+    (:meaning "Guards network egress permissions for data sources and worker nodes."))
 
-  (class :scap-compliance-ontology/OvalDefinition
+  (class :scap-security-content/ScapDataSource
     (:extends [:kotoba/Resource])
-    (:implements [:scap-compliance-ontology/DomainGovernedArtifact])
-    (:primary-key :scap-compliance-ontology/entityId)
-    (:required [:scap-compliance-ontology/entityId :scap-compliance-ontology/definitionId :scap-compliance-ontology/definitionType :scap-compliance-ontology/family :scap-compliance-ontology/isDeprecated :scap-compliance-ontology/publishedAt])
-    (:invariant "An OVAL definition cannot be marked isDeprecated if it is currently referenced by an active ScapContent artifact.")
-    (:meaning "lifecycle"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :scap-security-content/entityId)
+    (:required [:scap-security-content/entityId :scap-security-content/sourceUrl :scap-security-content/lastSyncedAt :scap-security-content/syncIntervalSeconds])
+    (:invariant "A ScapScanResult's executionMode must match the OvalDefinition's validationDigest binding mode at scan initiation.")
+    (:meaning "Ensures scan execution mode consistency between definition and result."))
 
-  (class :scap-compliance-ontology/CveRecord
+  (class :scap-security-content/ScapScanResult
     (:extends [:kotoba/Resource])
-    (:implements [:scap-compliance-ontology/DomainGovernedArtifact])
-    (:primary-key :scap-compliance-ontology/entityId)
-    (:required [:scap-compliance-ontology/entityId :scap-compliance-ontology/cveId :scap-compliance-ontology/severity :scap-compliance-ontology/cvssScore :scap-compliance-ontology/description :scap-compliance-ontology/publishedAt])
-    (:invariant "A CveRecord with severity 'critical' must have a cvssScore of 9.0 or above; 'high' requires 7.0-8.9.")
-    (:meaning "validation"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :scap-security-content/entityId)
+    (:required [:scap-security-content/entityId :scap-security-content/scanStatus :scap-security-content/findingsCount :scap-security-content/completedAt])
+    (:invariant "A ScapContent cannot transition to isPublished=true unless its contentDigest matches a verified ScapContentArtifact verification action.")
+    (:meaning "Controls the lifecycle of SCAP content artifacts."))
 
-  (class :scap-compliance-ontology/ScapContent
+  (class :scap-security-content/WorkerNode
     (:extends [:kotoba/Resource])
-    (:implements [:scap-compliance-ontology/DomainGovernedArtifact])
-    (:primary-key :scap-compliance-ontology/entityId)
-    (:required [:scap-compliance-ontology/entityId :scap-compliance-ontology/contentName :scap-compliance-ontology/contentFormat :scap-compliance-ontology/schemaVersion :scap-compliance-ontology/isVerified :scap-compliance-ontology/uploadedAt])
-    (:invariant "A WorkerNode's currentLoad must never exceed its capacity; isHealthy must be false if lastHeartbeatAt is older than 60 seconds.")
-    (:meaning "resource-management"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :scap-security-content/entityId)
+    (:required [:scap-security-content/entityId :scap-security-content/hostname :scap-security-content/isHealthy :scap-security-content/capacityGb :scap-security-content/provisionedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A compute node provisioned to execute SCAP scans and content processing."))
 
-  (class :scap-compliance-ontology/WorkerNode
+  (class :scap-security-content/ScapContent
     (:extends [:kotoba/Resource])
-    (:implements [:scap-compliance-ontology/DomainGovernedArtifact])
-    (:primary-key :scap-compliance-ontology/entityId)
-    (:required [:scap-compliance-ontology/entityId :scap-compliance-ontology/nodeName :scap-compliance-ontology/capacity :scap-compliance-ontology/currentLoad :scap-compliance-ontology/isHealthy :scap-compliance-ontology/lastHeartbeatAt])
-    (:invariant "A ScapContent artifact must be linked to exactly one ScapDataSource; isVerified cannot be true without a completed verification action.")
-    (:meaning "provenance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :scap-security-content/entityId)
+    (:required [:scap-security-content/entityId :scap-security-content/contentDigest :scap-security-content/contentFormat :scap-security-content/isPublished :scap-security-content/publishedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A versioned SCAP content artifact (XCCDF, OVAL, or CPE bundle) published to the registry."))
 
-  (relation :scap-compliance-ontology/scanResultFromDataSource
-    (:from :scap-compliance-ontology/ScapScanResult)
-    (:to :scap-compliance-ontology/ScapDataSource)
-    (:foreign-key :scap-compliance-ontology/entityId))
+  (relation :scap-security-content/cveRecordHasOvalDefinition
+    (:from :scap-security-content/CveRecord)
+    (:to :scap-security-content/OvalDefinition)
+    (:foreign-key :scap-security-content/entityId))
 
-  (relation :scap-compliance-ontology/ovalDefinitionForCve
-    (:from :scap-compliance-ontology/OvalDefinition)
-    (:to :scap-compliance-ontology/CveRecord)
-    (:foreign-key :scap-compliance-ontology/entityId))
+  (relation :scap-security-content/scapDataSourceProducesScanResult
+    (:from :scap-security-content/ScapDataSource)
+    (:to :scap-security-content/ScapScanResult)
+    (:foreign-key :scap-security-content/entityId))
 
-  (relation :scap-compliance-ontology/contentArtifactFromSource
-    (:from :scap-compliance-ontology/ScapContent)
-    (:to :scap-compliance-ontology/ScapDataSource)
-    (:foreign-key :scap-compliance-ontology/entityId))
+  (relation :scap-security-content/workerNodeExecutesScanResult
+    (:from :scap-security-content/WorkerNode)
+    (:to :scap-security-content/ScapScanResult)
+    (:foreign-key :scap-security-content/entityId))
 
-  (relation :scap-compliance-ontology/workerExecutedScan
-    (:from :scap-compliance-ontology/WorkerNode)
-    (:to :scap-compliance-ontology/ScapScanResult)
-    (:foreign-key :scap-compliance-ontology/entityId))
+  (relation :scap-security-content/scapContentReferencesOvalDefinition
+    (:from :scap-security-content/ScapContent)
+    (:to :scap-security-content/OvalDefinition)
+    (:foreign-key :scap-security-content/entityId))
 
-  (relation :scap-compliance-ontology/contentContainsOval
-    (:from :scap-compliance-ontology/ScapContent)
-    (:to :scap-compliance-ontology/OvalDefinition)
-    (:foreign-key :scap-compliance-ontology/entityId))
+  (relation :scap-security-content/scapDataSourceFeedsScapContent
+    (:from :scap-security-content/ScapDataSource)
+    (:to :scap-security-content/ScapContent)
+    (:foreign-key :scap-security-content/entityId))
 
-  (action :scap-compliance-ontology/register-scap-data-source
-    (:target :scap-compliance-ontology/ScapDataSource)
+  (cross-relation :scap-security-content/scapSecurityContentToRepositoryAnchor
+    (:from :scap-security-content/CveRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :scap-security-content/repositoryAnchorId))
+
+  (cross-relation :scap-security-content/scapSecurityContentToCanonicalParent
+    (:from :scap-security-content/CveRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :scap-security-content/canonicalTargetId))
+
+  (action :scap-security-content/register-scap-data-source
+    (:target :scap-security-content/ScapDataSource)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new SCAP data source endpoint for security content ingestion."))
+    (:meaning "Register a new SCAP data source with egress policy and sync configuration."))
 
-  (action :scap-compliance-ontology/execute-scan
-    (:target :scap-compliance-ontology/ScapScanResult)
+  (action :scap-security-content/execute-scan
+    (:target :scap-security-content/ScapScanResult)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a new security scan against a target using registered data sources."))
+    (:meaning "Trigger a SCAP scan execution against a target using the specified execution mode."))
 
-  (action :scap-compliance-ontology/publish-oval-definition
-    (:target :scap-compliance-ontology/OvalDefinition)
+  (action :scap-security-content/provision-worker-node
+    (:target :scap-security-content/WorkerNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a new or updated OVAL definition into the compliance repository."))
+    (:meaning "Provision a new worker node for scan execution with specified capacity."))
 
-  (action :scap-compliance-ontology/deprecate-cve-record
-    (:target :scap-compliance-ontology/CveRecord)
+  (action :scap-security-content/publish-oval-definition
+    (:target :scap-security-content/OvalDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a CVE record as deprecated or superseded by a newer advisory."))
+    (:meaning "Publish an OVAL definition to the registry with validation digest binding."))
 
-  (action :scap-compliance-ontology/verify-content-artifact
-    (:target :scap-compliance-ontology/ScapContent)
+  (action :scap-security-content/verify-content-artifact
+    (:target :scap-security-content/ScapContent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs integrity verification on an uploaded SCAP content artifact."))
+    (:meaning "Verify the integrity and format of a SCAP content artifact against its digest."))
 
-  (action :scap-compliance-ontology/provision-worker-node
-    (:target :scap-compliance-ontology/WorkerNode)
+  (action :scap-security-content/deprecate-cve-record
+    (:target :scap-security-content/CveRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new compute worker for distributed scan execution."))
+    (:meaning "Mark a CVE record as deprecated and detach active OVAL references."))
 
 )

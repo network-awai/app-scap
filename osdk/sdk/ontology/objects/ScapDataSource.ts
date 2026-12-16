@@ -18,25 +18,32 @@ import type {
 
 export namespace ScapDataSource {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'lastSyncedAt'
-    | 'protocolVersion'
-    | 'sourceName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceUrl'
+    | 'syncIntervalSeconds'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contentArtifacts: $SingleLinkAccessor<ScapContent>;
-    readonly scanResults: $SingleLinkAccessor<ScapScanResult>;
+    readonly scanResults: ScapScanResult.ObjectSet;
+    readonly scapContents: ScapContent.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +77,33 @@ export namespace ScapDataSource {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastSyncedAt'
      */
     readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtocolVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly protocolVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceUrl'
      */
     readonly sourceUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncIntervalSeconds'
+     */
+    readonly syncIntervalSeconds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface ScapDataSource extends $ObjectTypeDefinition {
     strictProps: ScapDataSource.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ScapDataSource';
-    description: 'A registered data source providing security content such as CVE feeds, OVAL definitions, or vendor advisories.';
+    description: 'A registered data source providing SCAP content feeds or vulnerability databases.';
     displayName: 'SCAP Data Source';
     icon: {
       type: 'blueprint';
@@ -148,19 +155,25 @@ export interface ScapDataSource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contentArtifacts: $ObjectMetadata.Link<ScapContent, false>;
-      scanResults: $ObjectMetadata.Link<ScapScanResult, false>;
+      scanResults: $ObjectMetadata.Link<ScapScanResult, true>;
+      scapContents: $ObjectMetadata.Link<ScapContent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +207,33 @@ export interface ScapDataSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastSyncedAt'
        */
       lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtocolVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      protocolVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceName'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceUrl'
        */
       sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncIntervalSeconds'
+       */
+      syncIntervalSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

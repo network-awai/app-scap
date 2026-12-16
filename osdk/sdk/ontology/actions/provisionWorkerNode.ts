@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace provisionWorkerNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capacity: {
-      displayName: 'Capacity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capacityGb: {
+      displayName: 'CapacityGb';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -22,12 +28,6 @@ export namespace provisionWorkerNode {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentLoad: {
-      displayName: 'CurrentLoad';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,22 +53,34 @@ export namespace provisionWorkerNode {
       nullable: false;
       type: 'string';
     };
+    hostname: {
+      displayName: 'Hostname';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     isHealthy: {
       displayName: 'IsHealthy';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastHeartbeatAt: {
-      displayName: 'LastHeartbeatAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provisionedAt: {
+      displayName: 'ProvisionedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    nodeName: {
-      displayName: 'NodeName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +98,14 @@ export namespace provisionWorkerNode {
   };
 
   /**
-   * Registers a new compute worker for distributed scan execution.
+   * Provision a new worker node for scan execution with specified capacity.
    */
   export interface Params {
-    readonly capacity: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacityGb: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly currentLoad: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +115,15 @@ export namespace provisionWorkerNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hostname: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastHeartbeatAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isHealthy: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly nodeName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace provisionWorkerNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new compute worker for distributed scan execution.
+     * Provision a new worker node for scan execution with specified capacity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: provisionWorkerNode.Params,
@@ -132,29 +148,31 @@ export namespace provisionWorkerNode {
 }
 
 /**
- * Registers a new compute worker for distributed scan execution.
+ * Provision a new worker node for scan execution with specified capacity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} capacity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} capacityGb
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} currentLoad
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeatAt]
- * @param {ActionParam.PrimitiveType<"string">} nodeName
+ * @param {ActionParam.PrimitiveType<"string">} hostname
+ * @param {ActionParam.PrimitiveType<"boolean">} isHealthy
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [provisionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface provisionWorkerNode extends ActionDefinition<provisionWorkerNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'provisionWorkerNode';
-    description: 'Registers a new compute worker for distributed scan execution.';
+    description: 'Provision a new worker node for scan execution with specified capacity.';
     displayName: 'Provision Worker Node';
     modifiedEntities: {
       WorkerNode: {
